@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conciliador Bancario Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Conciliador Bancario Express</h1>
+        <p>Compara automáticamente tu contabilidad contra el extracto del banco.</p>
+    </header>
+
+    <div class="upload-section">
+        <div class="card">
+            <div class="icon">📂</div>
+            <h3>Libro Mayor</h3>
+            <p>Archivo de tu contabilidad</p>
+            <input type="file" id="fileContable" accept=".xlsx, .xls, .csv">
+        </div>
+        <div class="card">
+            <div class="icon">🏦</div>
+            <h3>Extracto Bancario</h3>
+            <p>Archivo descargado del banco</p>
+            <input type="file" id="fileBanco" accept=".xlsx, .xls, .csv">
+        </div>
+    </div>
+
+<button id="btnConciliar" disabled>Iniciar Comparación</button>
+<button id="btnExportar" style="display:none; margin-top: 10px; background-color: var(--success);">
+    📥 Descargar Reporte de Diferencias
+</button>
+    <div id="resultsArea" class="results-container">
+        <div class="summary">
+            <div class="stat">Total Registros: <span id="sumContable">0</span></div>
+            <div class="stat">Conciliados: <span id="sumOk" class="text-success">0</span></div>
+            <div class="stat">Diferencias: <span id="sumDiff" class="text-danger">0</span></div>
+        </div>
+        
+        <div class="table-wrapper">
+            <table id="tablaResultados">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Referencia</th>
+                        <th>Monto</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
